@@ -1,8 +1,10 @@
 # Gradle CI/CD Project
 
-This is a small Java application that I use to practise Gradle, Docker and GitHub Actions.
+This is a project I built to practise Java, Gradle, Docker and GitHub Actions.
 
-## What I used
+The goal was to build a small Java application and set up a CI/CD pipeline to automate testing, building and publishing a Docker image.
+
+## Technologies
 
 - Java 21
 - Spring Boot
@@ -11,27 +13,27 @@ This is a small Java application that I use to practise Gradle, Docker and GitHu
 - GitHub Actions
 - Docker Hub
 
-## What the application does
+## Application
 
-The app has two simple API endpoints:
+The application has two simple API endpoints:
 
 - `GET /api/hello` – returns a welcome message.
-- `GET /api/health` – returns the app status.
+- `GET /api/health` – checks if the application is running.
 
-## Run the project
+## Run the Application
 
-You need Java 21 installed.
+Make sure Java 21 is installed, then run:
 
 ```bash
 ./gradlew bootRun
 ```
 
-Open these addresses in your browser:
+Open these URLs in your browser:
 
 - `http://localhost:8080/api/hello`
 - `http://localhost:8080/api/health`
 
-## Run the tests
+## Run Tests
 
 ```bash
 ./gradlew test
@@ -43,24 +45,42 @@ Open these addresses in your browser:
 ./gradlew clean bootJar
 ```
 
-The JAR file will be created in `build/libs`.
+The JAR file will be available in `build/libs`.
 
-## Build the Docker image
+## Docker
 
-Run these commands from the project folder:
+Build the application and create a Docker image:
 
 ```bash
 ./gradlew bootJar
 docker build -t gradle-cicd-app .
+```
+
+Run the container:
+
+```bash
 docker run -p 8080:8080 gradle-cicd-app
 ```
 
-## CI/CD
+## CI/CD Pipeline
 
-GitHub Actions runs the tests and builds the application when I push code or open a pull request.
+I used GitHub Actions to automate the build and test process.
 
-When I push to the `main` or `master` branch, the workflow also builds a Docker image and pushes it to Docker Hub.
+- Tests run when I push code or open a pull request.
+- A Docker image is built and pushed to Docker Hub when I push to the `main` or `master` branch.
 
+To enable the Docker Hub publishing step, add these secrets in the GitHub repository settings:
+
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+
+## What I Practised
+
+- Building a Java application with Spring Boot.
+- Managing dependencies and builds with Gradle.
+- Creating and running Docker containers.
+- Setting up a CI/CD pipeline with GitHub Actions.
+- Publishing Docker images to Docker Hub.
 To use the Docker Hub step, I need to add these GitHub repository secrets:
 
 - `DOCKERHUB_USERNAME`
